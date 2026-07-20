@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Untuk Ananda Maylia 💖</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ff8fb1;
+    --pink-deep:#ff6f9c;
+    --peach:#ffd6a5;
+    --purple:#d6b8ff;
+    --yellow:#fff3a3;
+    --white:#fffaf9;
+    --text:#5b3d52;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{
+    margin:0; padding:0; width:100%; overflow-x:hidden;
+    scroll-behavior:smooth;
+  }
+  body{
+    font-family:'Quicksand', sans-serif;
+    color:var(--text);
+    background:linear-gradient(160deg,#ffe1ec 0%, #ffd6cf 25%, #ffe9c7 50%, #f3d8ff 75%, #ffe1ec 100%);
+    background-size:300% 300%;
+    animation:bgshift 18s ease infinite;
+    min-height:100vh;
+    position:relative;
+  }
+  @keyframes bgshift{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+  h1,h2,h3{ font-family:'Baloo 2', cursive; margin:0; }
+  section{
+    padding: 3.2rem 1.25rem;
+    max-width: 640px;
+    margin: 0 auto;
+    position:relative;
+    z-index:2;
+  }
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .reveal.show{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* floating hearts background */
+  #heartsBg{
+    position:fixed; inset:0; pointer-events:none; z-index:1; overflow:hidden;
+  }
+  .floaty{
+    position:absolute;
+    bottom:-10%;
+    font-size:1.6rem;
+    opacity:.55;
+    animation:floatUp linear infinite;
+    user-select:none;
+  }
+  @keyframes floatUp{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:.6; }
+    100%{ transform:translateY(-115vh) translateX(var(--drift,20px)) rotate(360deg); opacity:0; }
+  }
+
+  /* HERO */
+  .hero{
+    text-align:center;
+    padding-top:4rem;
+    padding-bottom:2.5rem;
+  }
+  .hero .badge{
+    display:inline-block;
+    background:rgba(255,255,255,.6);
+    border:2px dashed var(--pink-deep);
+    border-radius:999px;
+    padding:.35rem 1rem;
+    font-size:.85rem;
+    font-weight:700;
+    margin-bottom:1.2rem;
+    animation:wiggle 3s ease-in-out infinite;
+  }
+  @keyframes wiggle{
+    0%,100%{transform:rotate(-2deg);}
+    50%{transform:rotate(2deg);}
+  }
+  .hero h1{
+    font-size:clamp(1.9rem, 8vw, 3rem);
+    color:var(--pink-deep);
+    line-height:1.25;
+    text-shadow:2px 2px 0 #fff7f2;
+  }
+  .hero .heart-emoji{
+    display:inline-block;
+    animation:heartbeat 1.3s ease-in-out infinite;
+  }
+  @keyframes heartbeat{
+    0%,100%{ transform:scale(1); }
+    25%{ transform:scale(1.25); }
+    40%{ transform:scale(1); }
+    55%{ transform:scale(1.2); }
+  }
+  .hero p.sub{
+    margin-top:1rem;
+    font-size:clamp(1rem,4vw,1.2rem);
+    font-weight:600;
+    color:#7a4b68;
+  }
+  .cloud-row{
+    margin-top:2rem;
+    font-size:2rem;
+    display:flex;
+    justify-content:center;
+    gap:1rem;
+  }
+  .cloud-row span{
+    display:inline-block;
+    animation:bob 4s ease-in-out infinite;
+  }
+  .cloud-row span:nth-child(2){ animation-delay:.6s; }
+  .cloud-row span:nth-child(3){ animation-delay:1.2s; }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0); }
+    50%{ transform:translateY(-10px); }
+  }
+
+  /* section headers */
+  .section-title{
+    text-align:center;
+    font-size:clamp(1.4rem,5.5vw,1.9rem);
+    color:var(--pink-deep);
+    margin-bottom:1.6rem;
+  }
+  .section-title .em{ display:inline-block; animation:wiggle 2.5s ease-in-out infinite; }
+
+  /* CARDS / CAROUSEL */
+  .carousel-wrap{
+    position:relative;
+  }
+  .carousel{
+    display:flex;
+    gap:1rem;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding:.5rem .2rem 1.2rem;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+  }
+  .carousel::-webkit-scrollbar{ display:none; }
+  .msg-card{
+    scroll-snap-align:center;
+    flex:0 0 82%;
+    max-width:320px;
+    background:rgba(255,255,255,.75);
+    backdrop-filter:blur(4px);
+    border-radius:22px;
+    padding:1.6rem 1.4rem;
+    box-shadow:0 10px 25px rgba(255,111,156,.18);
+    border:2px solid #ffe1ec;
+    display:flex;
+    flex-direction:column;
+    gap:.7rem;
+    transition:transform .3s ease;
+  }
+  .msg-card:active{ transform:scale(.97); }
+  .msg-card .icon{ font-size:2rem; }
+  .msg-card p{ margin:0; font-weight:600; line-height:1.5; font-size:1.02rem; }
+  .dots{
+    display:flex;
+    justify-content:center;
+    gap:.4rem;
+    margin-top:.4rem;
+  }
+  .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:#ffd0dc;
+    transition:background .3s ease, transform .3s ease;
+  }
+  .dot.active{ background:var(--pink-deep); transform:scale(1.3); }
+  .swipe-hint{
+    text-align:center;
+    font-size:.85rem;
+    color:#a5788f;
+    margin-top:.3rem;
+  }
+
+  /* TIRED BUTTON SECTION */
+  .tired-box{
+    text-align:center;
+    background:rgba(255,255,255,.55);
+    border-radius:28px;
+    padding:2.2rem 1.4rem;
+    border:2px dashed var(--pink);
+  }
+  #tiredBtn{
+    font-family:'Baloo 2', cursive;
+    font-size:1.15rem;
+    font-weight:700;
+    color:#fff;
+    background:linear-gradient(135deg, var(--pink-deep), #ff9ec8);
+    border:none;
+    border-radius:999px;
+    padding:1.1rem 1.8rem;
+    min-height:56px;
+    min-width:220px;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(255,111,156,.4);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  #tiredBtn:active{
+    transform:scale(.94);
+    box-shadow:0 4px 10px rgba(255,111,156,.4);
+  }
+  #hugResult{
+    margin-top:1.4rem;
+    font-weight:700;
+    font-size:1.05rem;
+    color:var(--pink-deep);
+    min-height:2rem;
+    opacity:0;
+    transform:translateY(10px);
+    transition:opacity .5s ease, transform .5s ease;
+  }
+  #hugResult.show{ opacity:1; transform:translateY(0); }
+  .hug-emoji{
+    font-size:2.6rem;
+    margin-top:.6rem;
+    display:inline-block;
+  }
+  .hug-emoji.animate{ animation:hugpop .7s ease; }
+  @keyframes hugpop{
+    0%{ transform:scale(0) rotate(0deg); }
+    60%{ transform:scale(1.3) rotate(8deg); }
+    100%{ transform:scale(1) rotate(0deg); }
+  }
+
+  /* REMINDER SECTION */
+  .reminder{
+    text-align:center;
+  }
+  .reminder-illustration{
+    width:min(70vw, 220px);
+    margin:0 auto 1.2rem;
+    display:block;
+  }
+  .reminder h2{
+    font-size:clamp(1.3rem,5.5vw,1.7rem);
+    color:var(--pink-deep);
+    line-height:1.4;
+  }
+  .reminder p{
+    margin-top:.8rem;
+    font-weight:600;
+    color:#7a4b68;
+  }
+
+  /* PHOTO CARDS */
+  .photo-section{
+    text-align:center;
+  }
+  .polaroid{
+    display:inline-block;
+    background:#fff;
+    padding:.9rem .9rem 1.3rem;
+    border-radius:16px;
+    box-shadow:0 14px 30px rgba(255,111,156,.25);
+    max-width:320px;
+    width:100%;
+    transform:rotate(-2.5deg);
+    transition:transform .3s ease;
+  }
+  .photo-section.tilt-right .polaroid{ transform:rotate(2.5deg); }
+  .polaroid:active{ transform:rotate(0deg) scale(.98); }
+  .polaroid img{
+    width:100%;
+    height:auto;
+    display:block;
+    border-radius:10px;
+    object-fit:cover;
+  }
+  .polaroid-caption{
+    font-family:'Baloo 2', cursive;
+    color:var(--pink-deep);
+    font-weight:700;
+    margin:.8rem 0 0;
+    font-size:1.05rem;
+  }
+
+  /* BTS SURPRISE */
+  .surprise-box{ border-color:var(--purple); }
+  #btsBtn{
+    font-family:'Baloo 2', cursive;
+    font-size:1.1rem;
+    font-weight:700;
+    color:#fff;
+    background:linear-gradient(135deg, #b98cf0, var(--purple));
+    border:none;
+    border-radius:999px;
+    padding:1.1rem 1.8rem;
+    min-height:56px;
+    min-width:220px;
+    cursor:pointer;
+    box-shadow:0 8px 20px rgba(180,140,240,.4);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  #btsBtn:active{
+    transform:scale(.94);
+    box-shadow:0 4px 10px rgba(180,140,240,.4);
+  }
+  .bts-reveal{
+    max-height:0;
+    overflow:hidden;
+    opacity:0;
+    transition:max-height .9s ease, opacity .7s ease;
+  }
+  .bts-reveal.show{
+    max-height:900px;
+    opacity:1;
+    margin-top:1.6rem;
+  }
+  .bts-reveal .polaroid{ transform:rotate(-1.5deg); }
+  .bts-text{
+    margin-top:1.3rem;
+    font-weight:600;
+    line-height:1.65;
+    color:#6a4a80;
+    font-size:1.02rem;
+    text-align:left;
+    background:rgba(255,255,255,.7);
+    padding:1.1rem 1.3rem;
+    border-radius:16px;
+    border:2px solid #ecdcff;
+  }
+
+  /* FOOTER */
+  footer{
+    text-align:center;
+    padding:3rem 1.25rem 4rem;
+    position:relative;
+    z-index:2;
+  }
+  footer h2{
+    font-size:clamp(1.6rem,7vw,2.3rem);
+    color:var(--pink-deep);
+    animation:pulseGlow 2.5s ease-in-out infinite;
+  }
+  @keyframes pulseGlow{
+    0%,100%{ text-shadow:0 0 6px rgba(255,111,156,.25); }
+    50%{ text-shadow:0 0 22px rgba(255,111,156,.55); }
+  }
+  footer .tiny-hearts{
+    margin-top:.6rem;
+    font-size:1.4rem;
+  }
+
+  /* confetti canvas */
+  #confettiCanvas{
+    position:fixed; inset:0; pointer-events:none; z-index:50;
+  }
+
+  @media (max-width:360px){
+    .msg-card{ flex:0 0 88%; padding:1.3rem 1.1rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="heartsBg"></div>
+<canvas id="confettiCanvas"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">khusus untuk kamu ✨</div>
+  <h1>Hai Ananda Maylia <span class="heart-emoji">💖</span><br>Semangat ya hari ini!</h1>
+  <p class="sub">Sesibuk apapun harimu, ada satu orang yang selalu bangga sama kamu 🫶</p>
+  <div class="cloud-row">
+    <span>☁️</span><span>⭐</span><span>☁️</span>
+  </div>
+</section>
+
+<!-- PHOTO: ADIDE & ANANDA -->
+<section class="reveal photo-section">
+  <div class="polaroid">
+    <img src="ananda-adide.jpg" alt="Ananda dan Adide" loading="lazy">
+    <p class="polaroid-caption">Kita berdua 💕</p>
+  </div>
+</section>
+
+<!-- PHOTO: ANANDA DI PEGUNUNGAN -->
+<section class="reveal photo-section tilt-right">
+  <div class="polaroid">
+    <img src="ananda-pegunungan.jpg" alt="Ananda di pegunungan" loading="lazy">
+    <p class="polaroid-caption">Secantik pemandangannya, tetap lebih cantik kamu 🏔️</p>
+  </div>
+</section>
+
+<!-- BTS SURPRISE -->
+<section class="reveal">
+  <div class="tired-box surprise-box">
+    <h2 class="section-title" style="margin-bottom:1rem;">Ada kejutan buat kamu 💜</h2>
+    <button id="btsBtn">Tekan aku dulu yuk 💜</button>
+    <div id="btsReveal" class="bts-reveal">
+      <div class="polaroid">
+        <img src="ananda-bts.jpg" alt="Ananda dan BTS" loading="lazy">
+      </div>
+      <p class="bts-text">Hei, semangat yaa. Aku tahu akhir-akhir ini pasti capek. Tapi bentar lagi kita bakal ketemu BTS bareng, jadi jangan nyerah dulu. Tetap senyum ya, karena senyum kamu itu cantik banget... dan selalu jadi favoritku. 💜</p>
+    </div>
+    <audio id="btsAudio" loop>
+      <source src="bts-magic-shop.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+</section>
+
+<!-- MOTIVATION CARDS -->
+<section class="reveal" id="motivasi">
+  <h2 class="section-title"><span class="em">💌</span> Buat Kamu yang Lagi Capek Kerja</h2>
+  <div class="carousel-wrap">
+    <div class="carousel" id="carousel"></div>
+    <div class="dots" id="dots"></div>
+  </div>
+  <p class="swipe-hint">← geser kartunya, bacain satu-satu ya 💕</p>
+</section>
+
+<!-- TIRED BUTTON -->
+<section class="reveal">
+  <div class="tired-box">
+    <h2 class="section-title" style="margin-bottom:1rem;">Lagi capek banget? 🥺</h2>
+    <button id="tiredBtn">Klik kalau kamu lagi capek 🥺</button>
+    <div id="hugResult"></div>
+  </div>
+</section>
+
+<!-- REMINDER -->
+<section class="reveal reminder">
+  <svg class="reminder-illustration" viewBox="0 0 200 160" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="100" cy="145" rx="70" ry="10" fill="#ffd6e6" opacity="0.6"/>
+    <circle cx="100" cy="80" r="55" fill="#fff0f5" stroke="#ff9ec8" stroke-width="3"/>
+    <circle cx="80" cy="72" r="6" fill="#ff6f9c"/>
+    <circle cx="120" cy="72" r="6" fill="#ff6f9c"/>
+    <path d="M78 100 Q100 118 122 100" stroke="#ff6f9c" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M40 60 Q30 30 55 25" stroke="#ffb703" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M160 60 Q170 30 145 25" stroke="#ffb703" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <text x="100" y="30" font-size="22" text-anchor="middle">⭐</text>
+    <text x="170" y="110" font-size="20" text-anchor="middle">💫</text>
+    <text x="25" y="110" font-size="20" text-anchor="middle">💫</text>
+  </svg>
+  <h2>Kamu hebat,<br>kamu kuat,<br>kamu nggak sendirian 🌷</h2>
+  <p>Apapun yang terjadi hari ini, ingat selalu ada yang mendukungmu dari jauh.</p>
+</section>
+
+<!-- FOOTER -->
+<footer class="reveal">
+  <h2>Salam sayang dari Adide 💕</h2>
+  <div class="tiny-hearts">💖 🐻 💌 🌸 💖</div>
+</footer>
+
+<script>
+(function(){
+  // ---------- Floating hearts background ----------
+  var heartsBg = document.getElementById('heartsBg');
+  var symbols = ['💖','💕','✨','⭐','🌸','💫'];
+  function spawnHeart(){
+    var el = document.createElement('span');
+    el.className = 'floaty';
+    el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left = Math.random()*100 + '%';
+    el.style.setProperty('--drift', (Math.random()*80-40)+'px');
+    var duration = 8 + Math.random()*8;
+    el.style.animationDuration = duration + 's';
+    el.style.fontSize = (1 + Math.random()*1.4) + 'rem';
+    heartsBg.appendChild(el);
+    setTimeout(function(){ el.remove(); }, duration*1000);
+  }
+  for(var i=0;i<6;i++){ setTimeout(spawnHeart, i*900); }
+  setInterval(spawnHeart, 1600);
+
+  // ---------- Scroll reveal ----------
+  var reveals = document.querySelectorAll('.reveal');
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.15 });
+  reveals.forEach(function(el){ observer.observe(el); });
+
+  // ---------- Motivation cards ----------
+  var messages = [
+    { icon:'🌤️', text:'Kalau hari ini berat, ingat: kamu udah berhasil lewatin banyak hari berat sebelumnya. Kamu pasti bisa lewatin ini juga.' },
+    { icon:'🍵', text:'Boleh capek, boleh istirahat sebentar. Kamu nggak harus selalu kuat setiap detik, cukup kuat pelan-pelan.' },
+    { icon:'💌', text:'Kerjaan boleh numpuk, tapi jangan lupa: kamu berharga bukan karena seberapa banyak yang kamu selesaikan.' },
+    { icon:'🌸', text:'Kalau capek sama kerjaan atau orang di kantor, tarik napas dulu. Kamu udah kerja keras, dan itu cukup.' },
+    { icon:'🫶', text:'Sekecil apapun progress hari ini, tetap progress. Aku bangga sama kamu, meski cuma dari jauh.' },
+    { icon:'☁️', text:'Kalau kepala udah penuh, izinin diri kamu buat berhenti sebentar. Dunia nggak akan runtuh kalau kamu jeda 5 menit.' },
+    { icon:'⭐', text:'Kamu nggak harus jadi sempurna di kantor. Cukup jadi kamu yang udah berusaha semaksimal mungkin hari ini.' },
+    { icon:'🍯', text:'Setiap deadline yang kamu lewatin, setiap masalah yang kamu hadapin, itu bukti kamu makin kuat.' },
+    { icon:'🧸', text:'Kalau capek banget, bayangin aku lagi meluk kamu dari sini. Pelan-pelan aja, nggak usah buru-buru.' },
+    { icon:'💖', text:'Terima kasih udah berjuang hari ini. Nanti kalau pulang, cerita ya gimana harimu — aku selalu mau dengerin.' }
+  ];
+  var carousel = document.getElementById('carousel');
+  var dotsWrap = document.getElementById('dots');
+  messages.forEach(function(m, idx){
+    var card = document.createElement('div');
+    card.className = 'msg-card';
+    card.innerHTML = '<div class="icon">'+m.icon+'</div><p>'+m.text+'</p>';
+    carousel.appendChild(card);
+
+    var dot = document.createElement('div');
+    dot.className = 'dot' + (idx===0 ? ' active' : '');
+    dotsWrap.appendChild(dot);
+  });
+  var dots = dotsWrap.querySelectorAll('.dot');
+  carousel.addEventListener('scroll', function(){
+    var cardWidth = carousel.firstElementChild.getBoundingClientRect().width + 16;
+    var idx = Math.round(carousel.scrollLeft / cardWidth);
+    dots.forEach(function(d,i){ d.classList.toggle('active', i===idx); });
+  });
+
+  // ---------- Tired button ----------
+  var hugMessages = [
+    'Peluk erat dari jauh 🤗 kamu udah kerja keras banget hari ini.',
+    'Nggak apa-apa capek, istirahat dulu ya sayang 💕 aku di sini.',
+    'Kamu boleh lelah, tapi jangan nyerah ya. Aku selalu dukung kamu 🌷',
+    'Tarik napas... buang... kamu aman, kamu nggak sendirian 💫',
+    'Kalau capek, inget ada aku yang selalu nungguin cerita kamu 🧸',
+    'Kamu hebat udah bertahan sejauh ini. Bentar lagi juga selesai kok 🍯',
+    'Virtual hug incoming... 🤗💖 semangat terus ya sayangku.',
+    'Boleh nangis, boleh ngeluh ke aku. Aku selalu ada buat kamu 🌸'
+  ];
+  var tiredBtn = document.getElementById('tiredBtn');
+  var hugResult = document.getElementById('hugResult');
+  var hugEmojis = ['🤗','💖','🧸','🌷','💫'];
+  tiredBtn.addEventListener('click', function(){
+    var msg = hugMessages[Math.floor(Math.random()*hugMessages.length)];
+    var emoji = hugEmojis[Math.floor(Math.random()*hugEmojis.length)];
+    hugResult.innerHTML = msg + '<br><span class="hug-emoji">'+emoji+'</span>';
+    hugResult.classList.remove('show');
+    void hugResult.offsetWidth;
+    hugResult.classList.add('show');
+    var hugSpan = hugResult.querySelector('.hug-emoji');
+    hugSpan.classList.add('animate');
+    launchConfetti();
+  });
+
+  // ---------- Confetti ----------
+  var canvas = document.getElementById('confettiCanvas');
+  var ctx = canvas.getContext('2d');
+  function resizeCanvas(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+
+  var confettiColors = ['#ff8fb1','#ffd6a5','#d6b8ff','#fff3a3','#ff6f9c'];
+  var particles = [];
+  var animId = null;
+
+  function launchConfetti(){
+    for(var i=0;i<60;i++){
+      particles.push({
+        x: canvas.width/2 + (Math.random()*140-70),
+        y: canvas.height*0.4 + (Math.random()*60-30),
+        vx: (Math.random()-0.5)*10,
+        vy: Math.random()*-9 - 3,
+        size: 5 + Math.random()*5,
+        color: confettiColors[Math.floor(Math.random()*confettiColors.length)],
+        rot: Math.random()*360,
+        vr: (Math.random()-0.5)*12,
+        life: 0
+      });
+    }
+    if(!animId){ animate(); }
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(function(p){
+      p.vy += 0.25;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.vr;
+      p.life++;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot * Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size*0.6);
+      ctx.restore();
+    });
+    particles = particles.filter(function(p){ return p.y < canvas.height + 50 && p.life < 260; });
+    if(particles.length > 0){
+      animId = requestAnimationFrame(animate);
+    } else {
+      animId = null;
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+  }
+
+  // ---------- BTS surprise (no autoplay until tapped) ----------
+  var btsBtn = document.getElementById('btsBtn');
+  var btsReveal = document.getElementById('btsReveal');
+  var btsAudio = document.getElementById('btsAudio');
+  var btsShown = false;
+  var btsPlaying = false;
+  btsBtn.addEventListener('click', function(){
+    if(!btsShown){
+      btsReveal.classList.add('show');
+      btsShown = true;
+      launchConfetti();
+    }
+    if(!btsPlaying){
+      btsAudio.play().catch(function(){});
+      btsBtn.textContent = '⏸️ Jeda lagunya';
+      btsPlaying = true;
+    } else {
+      btsAudio.pause();
+      btsBtn.textContent = '▶️ Lanjut lagunya';
+      btsPlaying = false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
